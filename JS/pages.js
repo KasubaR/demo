@@ -36,7 +36,6 @@
         return `<span class="status ${style}">${label}</span>`;
     }
 
-    // Shrinks the image so it fits in browser storage.
     async function shrinkImage(file) {
         const image = await createImageBitmap(file);
         const scale = Math.min(1, 1000 / Math.max(image.width, image.height));
@@ -271,7 +270,6 @@
 
             const isOrganiser = campaign.creatorId === user.id;
 
-            // Only the organiser and the payer can see proof of payment.
             const proofCell = item => {
                 if (!isOrganiser && item.contributorId !== user.id) return "—";
 
@@ -328,7 +326,6 @@
                 }
             });
 
-            // A contributor's mobile money or bank payment needs proof.
             const needsProof = () => !isOrganiser
                 && byId("statusInput").value === "paid"
                 && byId("methodInput").value !== "Cash";

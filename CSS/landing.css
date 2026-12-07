@@ -205,16 +205,4 @@
 @media(max-width:780px){.nav-links{flex-direction:column;align-items:stretch;gap:0;text-align:center}}
 
 [hidden]{display:none!important}
-.demo-body{display:grid;gap:8px;padding:16px 18px 20px}
-.demo-body p{margin:0;font-size:14px}
-.demo-body .button{justify-self:start;border:0;cursor:pointer}
-.demo-bar{height:8px;overflow:hidden;background:var(--mint);border-radius:8px}
-.demo-bar span{display:block;height:100%;background:var(--green)}
-.demo-panel{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px;align-items:start}
-.demo-proof{display:grid;gap:8px}
 .contact-form select{width:100%;padding:12px;border:1px solid #b9c8c1;border-radius:8px;font:inherit;color:var(--ink);background:#fff}
-.demo-preview{display:block;max-width:100%;max-height:320px;margin-bottom:12px}
-.demo-actions{display:flex;gap:10px;margin-top:14px}
-.demo-actions .button{border:1px solid var(--line);cursor:pointer}
-@media(min-width:781px) and (max-width:1100px){.nav-links{position:static;transform:none;gap:14px}.nav-link{white-space:nowrap}.main-navigation .button-small,.login-link{white-space:nowrap}.header-inner .brand-word{font-size:20px}}
-.view-all{display:flex;justify-content:center;margin-top:32px}

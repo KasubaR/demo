@@ -1468,6 +1468,12 @@ a {
 }
 
 
+.empty-state[hidden] {
+
+    display: none;
+}
+
+
 .empty-state-icon {
 
     width: 54px;
