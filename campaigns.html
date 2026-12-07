@@ -1,0 +1,1108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Create and manage contribution campaigns."
+    >
+
+    <title>Campaigns | ContriEase</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&family=Roboto:wght@400;500;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="CSS/campaigns.css"
+    >
+
+</head>
+
+
+<body>
+
+    <header class="app-header">
+
+        <div class="header-left">
+
+            <button
+                type="button"
+                class="menu-button"
+                id="menuButton"
+                aria-label="Open navigation"
+            >
+
+                <i class="fa-solid fa-bars"></i>
+
+            </button>
+
+
+            <a
+                href="dashboard.html"
+                class="app-brand"
+            >
+
+                <span class="brand-icon">
+
+                    <i class="fa-solid fa-hand-holding-heart"></i>
+
+                </span>
+
+                <span class="brand-name">
+                    ContriEase
+                </span>
+
+            </a>
+
+        </div>
+
+
+        <div class="header-actions">
+
+            <button
+                type="button"
+                class="header-icon-button"
+                id="notificationButton"
+                aria-label="Notifications"
+                aria-expanded="false"
+                aria-controls="notificationMenu"
+            >
+
+                <i class="fa-regular fa-bell"></i>
+
+                <span
+                    class="notification-badge"
+                    id="notificationBadge"
+                    hidden
+                >
+                    0
+                </span>
+
+            </button>
+
+
+            <button
+                type="button"
+                class="profile-button"
+                id="profileButton"
+                aria-label="Open profile menu"
+                aria-expanded="false"
+                aria-controls="profileMenu"
+            >
+
+                <span
+                    class="profile-avatar"
+                    id="profileAvatar"
+                >
+                    U
+                </span>
+
+                <span
+                    class="profile-name"
+                    id="profileName"
+                >
+                    User
+                </span>
+
+                <i class="fa-solid fa-chevron-down"></i>
+
+            </button>
+
+
+            <div class="header-menu" id="notificationMenu" hidden>
+                <p>You have no notifications.</p>
+            </div>
+
+            <div class="header-menu" id="profileMenu" hidden>
+                <a href="dashboard.html">Dashboard</a>
+                <a href="profile.html">My profile</a>
+                <button type="button" id="profileSignOut">Sign out</button>
+            </div>
+
+        </div>
+
+    </header>
+
+    <div class="app-layout">
+
+        <aside
+            class="sidebar"
+            id="sidebar"
+        >
+
+            <div class="sidebar-user">
+
+                <div
+                    class="sidebar-avatar"
+                    id="sidebarAvatar"
+                >
+                    U
+                </div>
+
+                <div class="sidebar-user-info">
+
+                    <strong id="sidebarUserName">
+                        User
+                    </strong>
+
+                    <span id="sidebarUserRole">
+                        Member
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <nav
+                class="sidebar-navigation"
+                aria-label="Main navigation"
+            >
+
+                <a
+                    href="dashboard.html"
+                    class="sidebar-link"
+                >
+
+                    <i class="fa-solid fa-chart-line"></i>
+
+                    <span>
+                        Dashboard
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="campaigns.html"
+                    class="sidebar-link active"
+                    aria-current="page"
+                >
+
+                    <i class="fa-solid fa-hand-holding-dollar"></i>
+
+                    <span>
+                        My Campaigns
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="contributions.html"
+                    class="sidebar-link"
+                >
+
+                    <i class="fa-solid fa-money-bill-transfer"></i>
+
+                    <span>
+                        Contributions
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="joined-campaigns.html"
+                    class="sidebar-link"
+                >
+
+                    <i class="fa-solid fa-users"></i>
+
+                    <span>
+                        Joined Campaigns
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="transactions.html"
+                    class="sidebar-link"
+                >
+
+                    <i class="fa-solid fa-receipt"></i>
+
+                    <span>
+                        Transactions
+                    </span>
+
+                </a>
+
+
+                <div class="sidebar-divider"></div>
+
+
+                <a
+                    href="reports.html"
+                    class="sidebar-link"
+                >
+
+                    <i class="fa-solid fa-chart-pie"></i>
+
+                    <span>
+                        Reports
+                    </span>
+
+                </a>
+
+
+                <a
+                    href="profile.html"
+                    class="sidebar-link"
+                >
+
+                    <i class="fa-regular fa-user"></i>
+
+                    <span>
+                        My Profile
+                    </span>
+
+                </a>
+
+            </nav>
+
+
+            <div class="sidebar-bottom">
+
+                <button
+                    type="button"
+                    class="sidebar-link logout-link"
+                    id="logoutButton"
+                >
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    <span>
+                        Sign Out
+                    </span>
+
+                </button>
+
+            </div>
+
+        </aside>
+
+        <div
+            class="sidebar-overlay"
+            id="sidebarOverlay"
+        ></div>
+
+        <main class="main-content">
+
+            <section class="page-header">
+
+                <div class="page-header-content">
+
+                    <span class="page-overline">
+                        FUNDRAISING
+                    </span>
+
+                    <h1>
+                        My Campaigns
+                    </h1>
+
+                    <p>
+                        Create, manage and track your
+                        contribution campaigns.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="primary-button"
+                    id="openCampaignModal"
+                >
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    <span>
+                        Create Campaign
+                    </span>
+
+                </button>
+
+            </section>
+
+            <section
+                class="campaign-summary"
+                aria-label="Campaign summary"
+            >
+
+                <article class="summary-card">
+
+                    <div class="summary-icon">
+
+                        <i class="fa-solid fa-layer-group"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Total Campaigns
+                        </span>
+
+                        <strong id="totalCampaigns">
+                            0
+                        </strong>
+
+                    </div>
+
+                </article>
+
+
+                <article class="summary-card">
+
+                    <div class="summary-icon">
+
+                        <i class="fa-solid fa-circle-check"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Active
+                        </span>
+
+                        <strong id="activeCampaigns">
+                            0
+                        </strong>
+
+                    </div>
+
+                </article>
+
+
+                <article class="summary-card">
+
+                    <div class="summary-icon">
+
+                        <i class="fa-solid fa-coins"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Amount Raised
+                        </span>
+
+                        <strong id="totalRaised">
+                            K0.00
+                        </strong>
+
+                    </div>
+
+                </article>
+
+
+                <article class="summary-card">
+
+                    <div class="summary-icon">
+
+                        <i class="fa-solid fa-bullseye"></i>
+
+                    </div>
+
+                    <div>
+
+                        <span>
+                            Total Targets
+                        </span>
+
+                        <strong id="totalTargets">
+                            K0.00
+                        </strong>
+
+                    </div>
+
+                </article>
+
+            </section>
+
+            <section class="campaign-toolbar">
+
+                <div class="search-box">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input
+                        type="search"
+                        id="campaignSearch"
+                        placeholder="Search campaigns..."
+                        autocomplete="off"
+                    >
+
+                </div>
+
+
+                <div class="campaign-filters">
+
+                    <select
+                        id="campaignTypeFilter"
+                        aria-label="Filter by campaign type"
+                    >
+
+                        <option value="all">
+                            All Types
+                        </option>
+
+                        <option value="funeral">
+                            Funeral
+                        </option>
+
+                        <option value="wedding">
+                            Wedding
+                        </option>
+
+                        <option value="school">
+                            School
+                        </option>
+
+                        <option value="medical">
+                            Medical
+                        </option>
+
+                        <option value="community">
+                            Community
+                        </option>
+
+                        <option value="other">
+                            Other
+                        </option>
+
+                    </select>
+
+
+                    <select
+                        id="campaignStatusFilter"
+                        aria-label="Filter by campaign status"
+                    >
+
+                        <option value="all">
+                            All Status
+                        </option>
+
+                        <option value="active">
+                            Active
+                        </option>
+
+                        <option value="completed">
+                            Completed
+                        </option>
+
+                        <option value="closed">
+                            Closed
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </section>
+
+            <section class="campaign-section">
+
+                <div class="section-heading">
+
+                    <div>
+
+                        <h2>
+                            Your Campaigns
+                        </h2>
+
+                        <p>
+                            Campaigns created by your account.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div
+                    class="campaign-grid"
+                    id="campaignGrid"
+                ></div>
+
+                <div
+                    class="empty-state"
+                    id="campaignEmptyState"
+                    hidden
+                >
+
+                    <div class="empty-state-icon">
+
+                        <i class="fa-solid fa-folder-open"></i>
+
+                    </div>
+
+                    <h3>
+                        No campaigns found
+                    </h3>
+
+                    <p>
+                        You haven't created any campaigns yet,
+                        or your search did not return any results.
+                    </p>
+
+                    <button
+                        type="button"
+                        class="primary-button"
+                        id="emptyCreateCampaign"
+                    >
+
+                        <i class="fa-solid fa-plus"></i>
+
+                        Create Your First Campaign
+
+                    </button>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <div
+        class="modal-backdrop"
+        id="campaignModal"
+        hidden
+    >
+
+        <section
+            class="modal campaign-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="campaignModalTitle"
+        >
+
+            <header class="modal-header">
+
+                <div>
+
+                    <span class="modal-overline">
+                        NEW CAMPAIGN
+                    </span>
+
+                    <h2 id="campaignModalTitle">
+                        Create Campaign
+                    </h2>
+
+                    <p>
+                        Provide the details of the financial
+                        need you want people to contribute toward.
+                    </p>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="modal-close"
+                    id="closeCampaignModal"
+                    aria-label="Close"
+                >
+
+                    <i class="fa-solid fa-xmark"></i>
+
+                </button>
+
+            </header>
+
+            <div class="modal-body">
+
+
+                <form
+                    id="campaignForm"
+                    novalidate
+                >
+
+                    <div class="form-section">
+
+                        <div class="form-section-heading">
+
+                            <span class="form-section-icon">
+
+                                <i class="fa-solid fa-circle-info"></i>
+
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    Campaign Information
+                                </h3>
+
+                                <p>
+                                    Basic details about your campaign.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label
+                                for="campaignTitle"
+                            >
+                                Campaign Title
+                                <span class="required">
+                                    *
+                                </span>
+                            </label>
+
+                            <input
+                                type="text"
+                                id="campaignTitle"
+                                name="campaignTitle"
+                                placeholder="e.g. Support for the Banda Family"
+                                maxlength="100"
+                                autocomplete="off"
+                                required
+                            >
+
+                            <small
+                                class="field-error"
+                                id="campaignTitleError"
+                            ></small>
+
+                        </div>
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                <label
+                                    for="campaignType"
+                                >
+                                    Campaign Type
+                                    <span class="required">
+                                        *
+                                    </span>
+                                </label>
+
+                                <div class="select-wrapper">
+
+                                    <select
+                                        id="campaignType"
+                                        name="campaignType"
+                                        required
+                                    >
+
+                                        <option value="">
+                                            Select type
+                                        </option>
+
+                                        <option value="funeral">
+                                            Funeral
+                                        </option>
+
+                                        <option value="wedding">
+                                            Wedding
+                                        </option>
+
+                                        <option value="school">
+                                            School Activity
+                                        </option>
+
+                                        <option value="medical">
+                                            Medical
+                                        </option>
+
+                                        <option value="community">
+                                            Community
+                                        </option>
+
+                                        <option value="other">
+                                            Other
+                                        </option>
+
+                                    </select>
+
+                                    <i class="fa-solid fa-chevron-down"></i>
+
+                                </div>
+
+                                <small
+                                    class="field-error"
+                                    id="campaignTypeError"
+                                ></small>
+
+                            </div>
+
+                            <div class="form-group">
+
+                                <label
+                                    for="targetAmount"
+                                >
+                                    Target Amount
+                                    <span class="required">
+                                        *
+                                    </span>
+                                </label>
+
+                                <div class="currency-input">
+
+                                    <span>
+                                        K
+                                    </span>
+
+                                    <input
+                                        type="number"
+                                        id="targetAmount"
+                                        name="targetAmount"
+                                        min="1"
+                                        step="0.01"
+                                        placeholder="0.00"
+                                        required
+                                    >
+
+                                </div>
+
+                                <small
+                                    class="field-error"
+                                    id="targetAmountError"
+                                ></small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-group">
+
+                            <label
+                                for="campaignDescription"
+                            >
+                                Description
+                                <span class="required">
+                                    *
+                                </span>
+                            </label>
+
+                            <textarea
+                                id="campaignDescription"
+                                name="campaignDescription"
+                                rows="5"
+                                maxlength="1000"
+                                placeholder="Explain why you are raising funds and how the money will be used..."
+                                required
+                            ></textarea>
+
+                            <div class="textarea-footer">
+
+                                <small
+                                    class="field-error"
+                                    id="campaignDescriptionError"
+                                ></small>
+
+                                <small
+                                    class="character-count"
+                                    id="descriptionCount"
+                                >
+                                    0 / 1000
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-section">
+
+                        <div class="form-section-heading">
+
+                            <span class="form-section-icon">
+
+                                <i class="fa-regular fa-calendar"></i>
+
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    Campaign Period
+                                </h3>
+
+                                <p>
+                                    Set when contributions will be accepted.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                <label
+                                    for="startDate"
+                                >
+                                    Start Date
+                                    <span class="required">
+                                        *
+                                    </span>
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="startDate"
+                                    name="startDate"
+                                    required
+                                >
+
+                                <small
+                                    class="field-error"
+                                    id="startDateError"
+                                ></small>
+
+                            </div>
+
+
+                            <div class="form-group">
+
+                                <label
+                                    for="endDate"
+                                >
+                                    End Date
+                                </label>
+
+                                <input
+                                    type="date"
+                                    id="endDate"
+                                    name="endDate"
+                                >
+
+                                <small
+                                    class="field-error"
+                                    id="endDateError"
+                                ></small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="form-section">
+
+                        <div class="form-section-heading">
+
+                            <span class="form-section-icon">
+
+                                <i class="fa-solid fa-sliders"></i>
+
+                            </span>
+
+                            <div>
+
+                                <h3>
+                                    Contribution Settings
+                                </h3>
+
+                                <p>
+                                    Control how people can contribute.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                        <div class="form-row">
+
+                            <div class="form-group">
+
+                                <label
+                                    for="minimumContribution"
+                                >
+                                    Minimum Contribution
+                                </label>
+
+                                <div class="currency-input">
+
+                                    <span>
+                                        K
+                                    </span>
+
+                                    <input
+                                        type="number"
+                                        id="minimumContribution"
+                                        name="minimumContribution"
+                                        min="0"
+                                        step="0.01"
+                                        placeholder="0.00"
+                                    >
+
+                                </div>
+
+                                <small class="field-hint">
+                                    Leave at 0 if there is no minimum.
+                                </small>
+
+                            </div>
+
+                            <div class="form-group form-switch-group">
+
+                                <label>
+                                    Anonymous Contributions
+                                </label>
+
+                                <label
+                                    class="switch"
+                                    for="allowAnonymous"
+                                >
+
+                                    <input
+                                        type="checkbox"
+                                        id="allowAnonymous"
+                                        name="allowAnonymous"
+                                    >
+
+                                    <span class="switch-slider"></span>
+
+                                </label>
+
+                                <small class="field-hint">
+                                    Allow contributors to hide their names.
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <div class="modal-actions">
+
+                        <button
+                            type="button"
+                            class="secondary-button"
+                            id="cancelCampaign"
+                        >
+
+                            Cancel
+
+                        </button>
+
+
+                        <button
+                            type="submit"
+                            class="primary-button"
+                            id="saveCampaign"
+                        >
+
+                            <span
+                                class="button-content"
+                            >
+
+                                <i class="fa-solid fa-plus"></i>
+
+                                Create Campaign
+
+                            </span>
+
+
+                            <span
+                                class="button-loader"
+                                hidden
+                            >
+
+                                <i class="fa-solid fa-spinner fa-spin"></i>
+
+                                Creating...
+
+                            </span>
+
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </section>
+
+    </div>
+
+    <div
+        class="modal-backdrop"
+        id="confirmationModal"
+        hidden
+    >
+
+        <section
+            class="modal confirmation-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="confirmationTitle"
+        >
+
+            <div class="confirmation-icon">
+
+                <i class="fa-solid fa-circle-check"></i>
+
+            </div>
+
+            <h2 id="confirmationTitle">
+                Campaign Created
+            </h2>
+
+            <p id="confirmationMessage">
+                Your campaign has been created successfully.
+            </p>
+
+            <button
+                type="button"
+                class="primary-button"
+                id="closeConfirmation"
+            >
+
+                Continue
+
+            </button>
+
+        </section>
+
+    </div>
+
+        <script src="JS/auth.js"></script>
+        <script src="JS/contributions.js"></script>
+        <script src="JS/campaigns.js"></script>
+
+</body>
+
+</html>

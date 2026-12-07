@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="A secure electronic contribution and fundraising management platform."
+    >
+
+    <title>Campaign Details | ContriEase</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="CSS/mainstyles.css"
+    >
+
+    <link rel="stylesheet" href="CSS/pages.css">
+</head>
+
+<body data-page="campaign-details">
+
+    <header class="app-header">
+
+        <div class="header-left">
+
+            <button
+                type="button"
+                class="icon-button"
+                id="menuButton"
+                aria-label="Open navigation menu"
+                aria-controls="sidebar"
+                aria-expanded="false"
+            >
+                <span class="menu-icon">☰</span>
+            </button>
+
+            <a href="index.html" class="brand">
+                <span class="brand-name">ContriEase</span>
+                <span class="brand-tagline">Together. Transparently.</span>
+            </a>
+
+        </div>
+
+
+        <div class="header-right">
+
+            <button
+                type="button"
+                class="icon-button notification-button"
+                id="notificationButton"
+                aria-label="Notifications"
+            >
+                <span aria-hidden="true">🔔</span>
+
+                <span
+                    class="notification-badge"
+                    id="notificationBadge"
+                >
+                    0
+                </span>
+            </button>
+
+
+            <button
+                type="button"
+                class="user-menu"
+                id="userMenuButton"
+                aria-label="Open user menu"
+                aria-expanded="false"
+            >
+                <span class="user-avatar" id="userAvatar">
+                    U
+                </span>
+
+                <span class="user-summary">
+                    <strong id="headerUserName">User</strong>
+                    <small id="headerUserRole">Member</small>
+                </span>
+
+                <span class="dropdown-arrow" aria-hidden="true">
+                    ▾
+                </span>
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <div class="app-layout">
+
+
+        <aside
+            class="sidebar"
+            id="sidebar"
+            aria-label="Main navigation"
+        >
+
+            <div class="sidebar-header">
+
+                <span class="sidebar-title">
+                    Main Menu
+                </span>
+
+                <button
+                    type="button"
+                    class="close-sidebar"
+                    id="closeSidebarButton"
+                    aria-label="Close navigation menu"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <nav class="main-navigation">
+
+                <ul class="navigation-list">
+
+                    <li class="navigation-item">
+                        <a
+                            href="index.html"
+                            class="navigation-link"
+                            data-page="home"
+                        >
+                            <span class="nav-icon" aria-hidden="true">
+                                ⌂
+                            </span>
+
+                            <span>Home</span>
+                        </a>
+                    </li>
+
+
+                    <li class="navigation-item">
+                        <a
+                            href="dashboard.html"
+                            class="navigation-link"
+                            data-page="dashboard"
+                        >
+                            <span class="nav-icon" aria-hidden="true">
+                                ▦
+                            </span>
+
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+
+
+                    <li class="navigation-item">
+                        <a
+                            href="campaigns.html"
+                            class="navigation-link"
+                            data-page="campaigns"
+                        >
+                            <span class="nav-icon" aria-hidden="true">
+                                ◫
+                            </span>
+
+                            <span>My Campaigns</span>
+                        </a>
+                    </li>
+
+
+                    <li class="navigation-item">
+                        <a
+                            href="campaigns.html?new=1"
+                            class="navigation-link"
+                            data-page="create-campaign"
+                        >
+                            <span class="nav-icon" aria-hidden="true">
+                                ＋
+                            </span>
+
+                            <span>Create Campaign</span>
+                        </a>
+                    </li>
+
+
+                    <li class="navigation-item">
+                        <a
+                            href="contributions.html"
+                            class="navigation-link"
+                            data-page="contributions"
+                        >
+                            <span class="nav-icon" aria-hidden="true">
+                                ◉
+                            </span>
+
+                            <span>My Contributions</span>
+                        </a>
+                    </li>
+
+
+                    <li class="navigation-item">
+                        <a
+                            href="joined-campaigns.html"
+                            class="navigation-link"
+                            data-page="joined-campaigns"
+                        >
+                            <span class="nav-icon" aria-hidden="true">
+                                ◈
+                            </span>
+
+                            <span>Joined Campaigns</span>
+                        </a>
+                    </li>
+
+
+                    <li class="navigation-item">
+                        <a
+                            href="transactions.html"
+                            class="navigation-link"
+                            data-page="transactions"
+                        >
+                            <span class="nav-icon" aria-hidden="true">
+                                ⇄
+                            </span>
+
+                            <span>Transactions</span>
+                        </a>
+                    </li>
+
+
+                    <li class="navigation-item">
+                        <a
+                            href="reports.html"
+                            class="navigation-link"
+                            data-page="reports"
+                        >
+                            <span class="nav-icon" aria-hidden="true">
+                                ▤
+                            </span>
+
+                            <span>Reports</span>
+                        </a>
+                    </li>
+
+                </ul>
+
+
+                <div class="navigation-section">
+
+                    <span class="navigation-section-title">
+                        Account
+                    </span>
+
+                    <ul class="navigation-list">
+
+                        <li class="navigation-item">
+                            <a
+                                href="profile.html"
+                                class="navigation-link"
+                                data-page="profile"
+                            >
+                                <span class="nav-icon" aria-hidden="true">
+                                    ◎
+                                </span>
+
+                                <span>My Profile</span>
+                            </a>
+                        </li>
+
+
+                        <li class="navigation-item">
+                            <a
+                                href="settings.html"
+                                class="navigation-link"
+                                data-page="settings"
+                            >
+                                <span class="nav-icon" aria-hidden="true">
+                                    ⚙
+                                </span>
+
+                                <span>Settings</span>
+                            </a>
+                        </li>
+
+                    </ul>
+
+                </div>
+
+            </nav>
+
+
+            <div class="sidebar-footer">
+
+                <button
+                    type="button"
+                    class="logout-button"
+                    id="logoutButton"
+                >
+                    <span aria-hidden="true">↪</span>
+                    <span>Logout</span>
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <div
+            class="sidebar-backdrop"
+            id="sidebarBackdrop"
+            aria-hidden="true"
+        ></div>
+
+
+        <main class="main-content" id="mainContent">
+
+            <div id="missingView" hidden>
+            <section class="page-header">
+                <div>
+                    <p class="page-overline">Campaign</p>
+                    <h1>Campaign not found</h1>
+                    <p class="page-description">It may have been removed.</p>
+                </div>
+                <div class="page-actions">
+                    <a href="campaigns.html" class="button button-primary">Back to campaigns</a>
+                </div>
+            </section>
+            </div>
+            <div id="campaignView">
+            <section class="page-header">
+                <div>
+                    <p class="page-overline" id="campaignType">Campaign</p>
+                    <h1 id="campaignTitle">Campaign</h1>
+                    <p class="page-description" id="campaignDescription"></p>
+                </div>
+                <div class="page-actions">
+                    <a href="campaigns.html" class="button button-secondary">Back to campaigns</a>
+                </div>
+            </section>
+            <section class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Progress</h2>
+                        <p>Paid contributions count towards the goal.</p>
+                    </div>
+                </div>
+                <div class="progress-bar"><div class="progress-value" id="progressBar"></div></div>
+                <p class="note" id="progressText"></p>
+                <div class="facts">
+                    <div><span>Raised</span><strong id="raisedAmount"></strong></div>
+                    <div><span>Goal</span><strong id="targetAmount"></strong></div>
+                    <div><span>Minimum</span><strong id="minimumAmount"></strong></div>
+                    <div><span>Ends</span><strong id="endDate"></strong></div>
+                </div>
+            </section>
+            <section class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Record a contribution</h2>
+                        <p>This only saves a record in this browser. No money is moved.</p>
+                    </div>
+                </div>
+                <p class="note" id="closedNote" hidden>This campaign is no longer taking contributions.</p>
+                <form class="page-form" id="contributionForm" novalidate>
+                    <label class="field">Amount (K)
+                        <input type="number" id="amountInput" step="any" required>
+                    </label>
+                    <label class="field">Method
+                        <select id="methodInput">
+                            <option>Cash</option>
+                            <option>Mobile money</option>
+                            <option>Bank transfer</option>
+                        </select>
+                    </label>
+                    <label class="field">Status
+                        <select id="statusInput">
+                            <option value="paid">Paid</option>
+                            <option value="pending">Pledged (pay later)</option>
+                        </select>
+                    </label>
+                    <label class="field" id="transactionRow" hidden>Transaction ID
+                        <input type="text" id="transactionInput" maxlength="40">
+                    </label>
+                    <label class="field" id="proofRow" hidden>Proof of payment (screenshot or photo)
+                        <input type="file" id="proofInput" accept="image/jpeg,image/png,image/webp">
+                    </label>
+                    <p class="note" id="reviewNote" hidden>The organiser must confirm this payment before it counts towards the goal.</p>
+                    <label class="check" id="anonymousRow">
+                        <input type="checkbox" id="anonymousInput"> Hide my name
+                    </label>
+                    <button type="submit" class="button button-primary">Save contribution</button>
+                    <p class="form-message" id="formMessage" role="status"></p>
+                </form>
+            </section>
+            <section class="content-section">
+                <div class="section-header">
+                    <div>
+                        <h2>Contributions</h2>
+                        <p>Newest first.</p>
+                    </div>
+                </div>
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead><tr><th>Contributor</th><th>Method</th><th>Amount</th><th>Date</th><th>Proof</th><th>Status</th></tr></thead>
+                        <tbody id="rows"></tbody>
+                    </table>
+                </div>
+            </section>
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <div
+        class="dropdown-menu user-dropdown"
+        id="userDropdown"
+        hidden
+    >
+
+        <a href="profile.html">
+            My Profile
+        </a>
+
+        <a href="settings.html">
+            Settings
+        </a>
+
+        <button
+            type="button"
+            id="dropdownLogoutButton"
+        >
+            Logout
+        </button>
+
+    </div>
+
+
+    <aside
+        class="notification-panel"
+        id="notificationPanel"
+        aria-label="Notifications"
+        hidden
+    >
+
+        <div class="panel-header">
+
+            <div>
+                <h2>Notifications</h2>
+                <span id="notificationCount">
+                    0 notifications
+                </span>
+            </div>
+
+            <button
+                type="button"
+                class="close-panel"
+                id="closeNotificationButton"
+                aria-label="Close notifications"
+            >
+                ×
+            </button>
+
+        </div>
+
+
+        <div
+            class="notification-list"
+            id="notificationList"
+        >
+
+            <div class="empty-state small">
+
+                <div class="empty-state-icon">
+                    ✓
+                </div>
+
+                <p>
+                    You're all caught up.
+                </p>
+
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <div
+        class="modal-overlay"
+        id="globalModal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modalTitle"
+        hidden
+    >
+
+        <div class="modal">
+
+            <div class="modal-header">
+
+                <div>
+                    <p
+                        class="modal-overline"
+                        id="modalOverline"
+                    >
+                        Confirmation
+                    </p>
+
+                    <h2 id="modalTitle">
+                        Confirm Action
+                    </h2>
+                </div>
+
+                <button
+                    type="button"
+                    class="close-modal"
+                    id="closeModalButton"
+                    aria-label="Close dialog"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <div
+                class="modal-body"
+                id="modalBody"
+            >
+            </div>
+
+
+            <div
+                class="modal-footer"
+                id="modalFooter"
+            >
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="loading-overlay"
+        id="loadingOverlay"
+        hidden
+        aria-live="polite"
+        aria-busy="true"
+    >
+
+        <div class="loading-container">
+
+            <div class="loading-spinner"></div>
+
+            <p id="loadingMessage">
+                Processing...
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <footer class="app-footer">
+
+        <p>
+            &copy;
+            <span id="currentYear">2026</span>
+            ContriEase.
+            All rights reserved.
+        </p>
+
+        <div class="footer-links">
+
+            <a href="terms.html">
+                Terms
+            </a>
+
+            <a href="privacy.html">
+                Privacy
+            </a>
+
+            <a href="help.html">
+                Help
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <script src="JS/main.js" defer></script>
+    <script src="JS/pages.js" defer></script>
+
+</body>
+</html>

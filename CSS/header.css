@@ -1,0 +1,47 @@
+.header {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px;
+    align-items: center;
+    background-color:rgb(129, 129, 129);
+}
+
+.left-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    font-size: 20px;
+    font-weight: 600;
+    color: #dbe0e6;
+}
+
+.left-header a {
+    padding: auto;
+    background-color: #0b8668;
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+}
+
+.left-header img{
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+
+}
+
+.middle-header {
+
+        display: flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 1px;
+
+}
+
+.middle-header input {
+padding: 10px;
+
+}

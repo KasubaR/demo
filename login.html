@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <meta
+        name="description"
+        content="Sign in to your ContriEase account."
+    >
+
+    <title>Login | ContriEase</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link
+        rel="preconnect"
+        href="https://fonts.gstatic.com"
+        crossorigin
+    >
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap"
+        rel="stylesheet"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    >
+
+    <link
+        rel="stylesheet"
+        href="CSS/auth.css"
+    >
+
+</head>
+
+
+<body>
+
+    <main class="auth-page">
+
+        <section class="auth-brand-panel">
+
+            <div class="auth-brand-content">
+
+                <a
+                    href="index.html"
+                    class="auth-brand"
+                >
+
+                    <span class="auth-brand-icon">
+
+                        <i
+                            class="fa-solid fa-hand-holding-dollar"
+                            aria-hidden="true"
+                        ></i>
+
+                    </span>
+
+                    <span class="auth-brand-name">
+                        ContriEase
+                    </span>
+
+                </a>
+
+
+                <div class="auth-introduction">
+
+                    <span class="auth-overline">
+                        Together. Transparently.
+                    </span>
+
+                    <h1>
+                        Make contributions
+                        <span>simple and accountable.</span>
+                    </h1>
+
+                    <p>
+                        Create campaigns, set targets and keep track of their progress in one place.
+                    </p>
+
+                </div>
+
+                <div class="auth-features">
+
+                    <div class="auth-feature">
+
+                        <span class="auth-feature-icon">
+
+                            <i
+                                class="fa-solid fa-shield-halved"
+                                aria-hidden="true"
+                            ></i>
+
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Organised records
+                            </strong>
+
+                            <span>
+                                Keep your campaign details together.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="auth-feature">
+
+                        <span class="auth-feature-icon">
+
+                            <i
+                                class="fa-solid fa-chart-line"
+                                aria-hidden="true"
+                            ></i>
+
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Clear progress
+                            </strong>
+
+                            <span>
+                                See each campaign's target and amount raised.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="auth-feature">
+
+                        <span class="auth-feature-icon">
+
+                            <i
+                                class="fa-solid fa-users"
+                                aria-hidden="true"
+                            ></i>
+
+                        </span>
+
+                        <div>
+
+                            <strong>
+                                Shared purposes
+                            </strong>
+
+                            <span>
+                                Set up campaigns for important financial needs.
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="auth-form-panel">
+
+            <div class="auth-form-container">
+
+                <a
+                    href="index.html"
+                    class="auth-mobile-brand"
+                >
+
+                    <i
+                        class="fa-solid fa-hand-holding-dollar"
+                        aria-hidden="true"
+                    ></i>
+
+                    <span>
+                        ContriEase
+                    </span>
+
+                </a>
+
+                <div class="auth-heading">
+
+                    <span class="auth-heading-icon">
+
+                        <i
+                            class="fa-solid fa-right-to-bracket"
+                            aria-hidden="true"
+                        ></i>
+
+                    </span>
+
+                    <div>
+
+                        <h2>
+                            Welcome back
+                        </h2>
+
+                        <p>
+                            Sign in to continue to your account.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div
+                    class="form-alert"
+                    id="loginAlert"
+                    role="alert"
+                    hidden
+                >
+
+                    <i
+                        class="fa-solid fa-circle-exclamation"
+                        aria-hidden="true"
+                    ></i>
+
+                    <span id="loginAlertMessage"></span>
+
+                </div>
+
+                <form
+                    id="loginForm"
+                    class="auth-form"
+                    novalidate
+                >
+
+                    <div class="form-group">
+
+                        <label for="loginEmail">
+                            Email Address
+                        </label>
+
+                        <div class="input-wrapper">
+
+                            <i
+                                class="fa-regular fa-envelope input-icon"
+                                aria-hidden="true"
+                            ></i>
+
+                            <input
+                                type="email"
+                                id="loginEmail"
+                                name="email"
+                                placeholder="Enter your email address"
+                                autocomplete="email"
+                                required
+                            >
+
+                        </div>
+
+                        <small
+                            class="field-error"
+                            id="loginEmailError"
+                        ></small>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <div class="label-row">
+
+                            <label for="loginPassword">
+                                Password
+                            </label>
+
+                            <a
+                                href="coming-soon.html?page=forgot-password"
+                                class="forgot-password"
+                            >
+                                Forgot password?
+                            </a>
+
+                        </div>
+
+
+                        <div class="input-wrapper">
+
+                            <i
+                                class="fa-solid fa-lock input-icon"
+                                aria-hidden="true"
+                            ></i>
+
+                            <input
+                                type="password"
+                                id="loginPassword"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="password-toggle"
+                                id="loginPasswordToggle"
+                                aria-label="Show password"
+                            >
+
+                                <i
+                                    class="fa-regular fa-eye"
+                                    aria-hidden="true"
+                                ></i>
+
+                            </button>
+
+                        </div>
+
+                        <small
+                            class="field-error"
+                            id="loginPasswordError"
+                        ></small>
+
+                    </div>
+
+                    <div class="form-options">
+
+                        <label class="checkbox-label">
+
+                            <input
+                                type="checkbox"
+                                id="rememberMe"
+                                name="rememberMe"
+                            >
+
+                            <span class="custom-checkbox"></span>
+
+                            <span>
+                                Remember me
+                            </span>
+
+                        </label>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="auth-submit-button"
+                        id="loginButton"
+                    >
+
+                        <span class="button-content">
+
+                            <i
+                                class="fa-solid fa-right-to-bracket"
+                                aria-hidden="true"
+                            ></i>
+
+                            <span>
+                                Sign In
+                            </span>
+
+                        </span>
+
+                        <span
+                            class="button-loader"
+                            hidden
+                        >
+
+                            <i
+                                class="fa-solid fa-spinner fa-spin"
+                                aria-hidden="true"
+                            ></i>
+
+                            <span>
+                                Signing in...
+                            </span>
+
+                        </span>
+
+                    </button>
+
+
+                </form>
+
+                <div class="auth-switch">
+
+                    <span>
+                        Don't have an account?
+                    </span>
+
+                    <a href="register.html">
+                        Create an account
+                    </a>
+
+                </div>
+
+                <div class="auth-security-notice">
+
+                    <i
+                        class="fa-solid fa-shield-halved"
+                        aria-hidden="true"
+                    ></i>
+
+                    <span>
+                        Your account information stays in this browser.
+                    </span>
+
+                </div>
+
+                <footer class="auth-footer">
+
+                    <span>
+                        &copy;
+                        <span id="loginYear">2026</span>
+                        ContriEase
+                    </span>
+
+                    <div>
+
+                        <a href="terms.html">
+                            Terms
+                        </a>
+
+                        <a href="privacy.html">
+                            Privacy
+                        </a>
+
+                    </div>
+
+                </footer>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script
+        src="JS/auth.js"
+        defer
+    ></script>
+
+</body>
+
+</html>

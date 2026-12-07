@@ -1,0 +1,164 @@
+.content-section .summary-grid,
+.content-section .campaign-grid {
+    margin-bottom: 0;
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 14px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.field input,
+.field select,
+.filters input,
+.filters select {
+    min-height: 42px;
+    padding: 0 12px;
+    color: var(--text-primary);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+}
+
+.filters input {
+    flex: 1;
+    min-width: 180px;
+}
+
+.field input:focus,
+.field select:focus,
+.filters input:focus,
+.filters select:focus {
+    outline: 2px solid var(--primary);
+    outline-offset: 1px;
+}
+
+.field input[readonly] {
+    background: var(--surface-secondary);
+}
+
+.page-form {
+    display: grid;
+    gap: 14px;
+    max-width: 520px;
+}
+
+.page-form .button {
+    justify-self: start;
+}
+
+.check {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+}
+
+.form-message {
+    font-size: 0.82rem;
+    color: var(--primary);
+}
+
+.form-message.error {
+    color: var(--danger);
+}
+
+.note {
+    margin-bottom: 14px;
+    font-size: 0.8rem;
+}
+
+.field input[type="file"] {
+    padding: 8px 12px;
+}
+
+.review-actions {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+.proof-action {
+    background: none;
+    border: 0;
+    cursor: pointer;
+}
+
+.proof-image {
+    display: block;
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+.type-row {
+    margin-bottom: 14px;
+}
+
+.capital {
+    text-transform: capitalize;
+}
+
+.campaign-category {
+    text-transform: capitalize;
+}
+
+.facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px 34px;
+    margin: 16px 0;
+}
+
+.facts span {
+    display: block;
+    font-size: 0.75rem;
+}
+
+.facts strong {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+}
+
+.help-item {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border-light);
+}
+
+.help-item summary {
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.help-item p {
+    margin-top: 8px;
+    font-size: 0.85rem;
+}
+
+.help-item a,
+.note a {
+    color: var(--primary);
+}
+
+@media print {
+    .app-header,
+    .sidebar,
+    .app-footer,
+    .page-actions {
+        display: none !important;
+    }
+
+    .main-content {
+        margin: 0 !important;
+        max-width: 100% !important;
+    }
+}
