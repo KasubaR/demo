@@ -87,7 +87,7 @@
             return;
         }
         if (method !== "Cash" && (!transaction || !file)) {
-            message.textContent = "Add a made-up transaction ID and a test picture.";
+            message.textContent = "Add a transaction ID and proof of payment.";
             return;
         }
 
