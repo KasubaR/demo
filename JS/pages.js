@@ -328,25 +328,28 @@
                         .find(item => item.id === button.dataset.view);
 
                     ModalController.open({
-                        overline: `Transaction ID: ${record.transactionId}`,
+                        overline: `Transaction ID: ${record.transactionId || "none"}`,
                         title: "Proof of payment",
                         content: `<img class="proof-image" src="${safe(record.proofImage)}" alt="Proof of payment">`
                     });
                 }
             });
 
-            const needsProof = () => !isOrganiser
-                && byId("statusInput").value === "paid"
+            const needsProof = () => byId("statusInput").value === "paid"
                 && byId("methodInput").value !== "Cash";
 
             const proofDialog = byId("proofDialog");
             const missingProof = "Enter the transaction ID and attach your proof of payment.";
-            const hasProof = () => Boolean(byId("transactionInput").value.trim() && byId("proofInput").files[0]);
+            const hasProof = () => {
+                const transaction = Boolean(byId("transactionInput").value.trim());
+                const file = Boolean(byId("proofInput").files[0]);
+                return isOrganiser ? transaction || file : transaction && file;
+            };
 
             const showFields = () => {
                 byId("proofRow").hidden = !needsProof();
                 byId("proofStatus").textContent = hasProof()
-                    ? `Proof added: ${byId("proofInput").files[0].name}`
+                    ? `Proof added: ${byId("proofInput").files[0]?.name || byId("transactionInput").value.trim()}`
                     : "No proof of payment added.";
                 byId("openProof").textContent = hasProof() ? "Change proof" : "Add proof";
                 byId("reviewNote").hidden = isOrganiser || byId("statusInput").value !== "paid";
@@ -363,7 +366,7 @@
             };
 
             const saveProof = () => {
-                if (hasProof()) {
+                if (isOrganiser || hasProof()) {
                     proofDialog.close();
                 } else {
                     byId("proofMessage").textContent = missingProof;
@@ -432,20 +435,22 @@
                     transactionId = byId("transactionInput").value.trim();
                     const file = byId("proofInput").files[0];
 
-                    if (!transactionId || !file) {
+                    if (!isOrganiser && !hasProof()) {
                         say("formMessage", missingProof, true);
                         openProof(missingProof);
                         return;
                     }
 
-                    saving = true;
-                    try {
-                        proofImage = await shrinkImage(file);
-                    } catch (error) {
-                        say("formMessage", "That file could not be read. Use a JPG, PNG or WebP image.", true);
-                        return;
-                    } finally {
-                        saving = false;
+                    if (file) {
+                        saving = true;
+                        try {
+                            proofImage = await shrinkImage(file);
+                        } catch (error) {
+                            say("formMessage", "That file could not be read. Use a JPG, PNG or WebP image.", true);
+                            return;
+                        } finally {
+                            saving = false;
+                        }
                     }
                 }
 
