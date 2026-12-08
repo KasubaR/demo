@@ -65,7 +65,7 @@
     function card(campaign) {
         return `
             <article class="campaign-card">
-                <span class="campaign-category">${safe(campaign.type || "General")}</span>
+                <span class="campaign-category">${safe(campaign.type || "General")}${campaign.status === "cancelled" ? " · Cancelled" : ""}</span>
                 <h3>${safe(campaign.title)}</h3>
                 <p class="campaign-card-description">${safe(campaign.description)}</p>
                 <div class="progress-container">
@@ -257,6 +257,15 @@
                 byId("progressBar").style.width = `${percent(current)}%`;
                 byId("progressText").textContent = `${percent(current)}% of the goal`;
 
+                const active = current.status === "active";
+
+                form.hidden = !active;
+                byId("closedNote").hidden = active;
+                byId("closedNote").textContent = current.status === "cancelled"
+                    ? "This campaign was cancelled. It is no longer taking contributions."
+                    : "This campaign is no longer taking contributions.";
+                byId("cancelButton").hidden = !isOrganiser || !active;
+
                 fill("rows", records.map(item => `
                     <tr>
                         <td>${safe(item.isAnonymous ? "Anonymous" : item.contributorName)}</td>
@@ -330,30 +339,83 @@
                 && byId("statusInput").value === "paid"
                 && byId("methodInput").value !== "Cash";
 
+            const proofDialog = byId("proofDialog");
+            const missingProof = "Enter the transaction ID and attach your proof of payment.";
+            const hasProof = () => Boolean(byId("transactionInput").value.trim() && byId("proofInput").files[0]);
+
             const showFields = () => {
-                byId("transactionRow").hidden = !needsProof();
                 byId("proofRow").hidden = !needsProof();
+                byId("proofStatus").textContent = hasProof()
+                    ? `Proof added: ${byId("proofInput").files[0].name}`
+                    : "No proof of payment added.";
+                byId("openProof").textContent = hasProof() ? "Change proof" : "Add proof";
                 byId("reviewNote").hidden = isOrganiser || byId("statusInput").value !== "paid";
             };
 
-            byId("methodInput").addEventListener("change", showFields);
-            byId("statusInput").addEventListener("change", showFields);
+            const openProof = (message = "") => {
+                byId("proofMessage").textContent = message;
+                proofDialog.showModal();
+            };
+
+            const choosePayment = () => {
+                showFields();
+                if (needsProof()) openProof();
+            };
+
+            const saveProof = () => {
+                if (hasProof()) {
+                    proofDialog.close();
+                } else {
+                    byId("proofMessage").textContent = missingProof;
+                }
+            };
+
+            byId("methodInput").addEventListener("change", choosePayment);
+            byId("statusInput").addEventListener("change", choosePayment);
+            byId("openProof").addEventListener("click", () => openProof());
+            byId("saveProof").addEventListener("click", saveProof);
+            byId("closeProof").addEventListener("click", () => proofDialog.close());
+            proofDialog.addEventListener("close", showFields);
+            byId("transactionInput").addEventListener("keydown", event => {
+                if (event.key !== "Enter") return;
+                event.preventDefault();
+                saveProof();
+            });
             showFields();
 
             byId("anonymousRow").hidden = !campaign.allowAnonymous;
             byId("amountInput").min = Math.max(minimum, 1);
 
-            if (campaign.status !== "active") {
-                form.hidden = true;
-                byId("closedNote").hidden = false;
-            }
+            const cancelCampaign = () => {
+                const all = StorageService.getArray(APP_CONFIG.storage.campaigns);
+                const stored = all.find(item => item.id === id);
+
+                stored.status = "cancelled";
+                stored.updatedAt = new Date().toISOString();
+                StorageService.setArray(APP_CONFIG.storage.campaigns, all);
+
+                ModalController.close();
+                draw();
+            };
+
+            byId("cancelButton").addEventListener("click", () => {
+                ModalController.open({
+                    overline: "Cancel campaign",
+                    title: "Cancel this campaign?",
+                    content: "<p>It will stop taking contributions. Existing records are kept. This cannot be undone.</p>",
+                    footer: `<button type="button" class="button button-secondary" id="keepCampaign">Keep campaign</button>
+                             <button type="button" class="button button-primary" id="confirmCancel">Cancel campaign</button>`
+                });
+                byId("keepCampaign").addEventListener("click", () => ModalController.close());
+                byId("confirmCancel").addEventListener("click", cancelCampaign);
+            });
 
             let saving = false;
 
             form.addEventListener("submit", async event => {
                 event.preventDefault();
 
-                if (saving) return;
+                if (saving || campaigns().find(item => item.id === id)?.status !== "active") return;
 
                 const amount = Number(byId("amountInput").value);
 
@@ -371,7 +433,8 @@
                     const file = byId("proofInput").files[0];
 
                     if (!transactionId || !file) {
-                        say("formMessage", "Enter the transaction ID and attach your proof of payment.", true);
+                        say("formMessage", missingProof, true);
+                        openProof(missingProof);
                         return;
                     }
 

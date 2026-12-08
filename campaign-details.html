@@ -354,6 +354,7 @@
                 </div>
                 <div class="page-actions">
                     <a href="campaigns.html" class="button button-secondary">Back to campaigns</a>
+                    <button type="button" class="button button-secondary" id="cancelButton" hidden>Cancel campaign</button>
                 </div>
             </section>
             <section class="content-section">
@@ -397,12 +398,24 @@
                             <option value="pending">Pledged (pay later)</option>
                         </select>
                     </label>
-                    <label class="field" id="transactionRow" hidden>Transaction ID
-                        <input type="text" id="transactionInput" maxlength="40">
-                    </label>
-                    <label class="field" id="proofRow" hidden>Proof of payment (screenshot or photo)
-                        <input type="file" id="proofInput" accept="image/jpeg,image/png,image/webp">
-                    </label>
+                    <div class="proof-summary" id="proofRow" hidden>
+                        <span id="proofStatus"></span>
+                        <button type="button" class="button button-secondary" id="openProof">Add proof</button>
+                    </div>
+                    <dialog class="proof-dialog" id="proofDialog" aria-labelledby="proofTitle">
+                        <h2 id="proofTitle">Proof of payment</h2>
+                        <label class="field">Transaction ID
+                            <input type="text" id="transactionInput" maxlength="40">
+                        </label>
+                        <label class="field">Screenshot or photo
+                            <input type="file" id="proofInput" accept="image/jpeg,image/png,image/webp">
+                        </label>
+                        <p class="form-message error" id="proofMessage" role="status"></p>
+                        <div class="proof-buttons">
+                            <button type="button" class="button button-secondary" id="closeProof">Close</button>
+                            <button type="button" class="button button-primary" id="saveProof">Done</button>
+                        </div>
+                    </dialog>
                     <p class="note" id="reviewNote" hidden>The organiser must confirm this payment before it counts towards the goal.</p>
                     <label class="check" id="anonymousRow">
                         <input type="checkbox" id="anonymousInput"> Hide my name
