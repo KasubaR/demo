@@ -347,11 +347,11 @@
             };
 
             const showFields = () => {
-                byId("proofRow").hidden = !needsProof();
+                byId("proofRow").hidden = byId("statusInput").value !== "paid";
                 byId("proofStatus").textContent = hasProof()
                     ? `Proof added: ${byId("proofInput").files[0]?.name || byId("transactionInput").value.trim()}`
                     : "No proof of payment added.";
-                byId("openProof").textContent = hasProof() ? "Change proof" : "Add proof";
+                byId("openProof").textContent = hasProof() ? "Change proof" : "Upload proof of payment";
                 byId("reviewNote").hidden = isOrganiser || byId("statusInput").value !== "paid";
             };
 
@@ -362,7 +362,6 @@
 
             const choosePayment = () => {
                 showFields();
-                if (needsProof()) openProof();
             };
 
             const saveProof = () => {
@@ -431,7 +430,8 @@
                 let transactionId = "";
                 let proofImage = "";
 
-                if (needsProof()) {
+                const gaveProof = Boolean(byId("proofInput").files[0] || byId("transactionInput").value.trim());
+                if (needsProof() || (status === "paid" && gaveProof)) {
                     transactionId = byId("transactionInput").value.trim();
                     const file = byId("proofInput").files[0];
 
